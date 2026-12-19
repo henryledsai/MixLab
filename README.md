@@ -1,6 +1,8 @@
 # MixLab · Concrete strength explorer
 
-**Lê Văn Hiếu (Henry Le) · Data Science & AI · Version 1.0**
+**Project owner · [Henry Le](https://github.com/henryledsai)**
+
+Data Science & AI · Version 1.0
 
 [**Open interactive demo ↗**](https://henryledsai.github.io/MixLab/) · [Test results](reports/metrics.json) · [Python pipeline](src/lab.py)
 
@@ -65,7 +67,3 @@ Optional UI tests in a second terminal with Node.js: run `npm install --no-save 
 ### GitHub Pages
 
 The build writes identical self-contained pages to dist/ and docs/. Pages serves /docs from main. Run the complete build before committing changes to the model or interface.
-
-### Credits
-
-Built by Lê Văn Hiếu with AI assistance from Codex for implementation, tests and documentation. Data and font credits are listed above.
