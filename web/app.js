@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const {model,report:R,rows,mixes,low,high}=DATA;
 const labels=['Xi măng','Xỉ lò cao','Tro bay','Nước','Phụ gia siêu dẻo','Cốt liệu lớn','Cốt liệu nhỏ'];
-let en=false, audit=false, age=28, mix=mixes[2], other=mixes[1], x=mix.x.slice();
+let en=new URLSearchParams(location.search).get("lang")==="en", audit=false, age=28, mix=mixes[2], other=mixes[1], x=mix.x.slice();
 const T=(vi,eng)=>en?eng:vi;
 const fmt=(v,k=2)=>v.toFixed(k).replace('.',T(',','.'));
 const pct=v=>fmt(100*v,1)+'%';
@@ -33,6 +33,7 @@ function controls(){
  document.documentElement.lang=en?'en':'vi';
  elem('[data-en]').forEach(el=>{el.dataset.vi??=el.textContent;el.textContent=el.dataset[en?'en':'vi']});
  $('lang').textContent=en?'VI':'EN';
+ $('lang').setAttribute('aria-label',en?'VI — Chuyển sang tiếng Việt':'EN — Switch to English');
  $('heading').textContent=audit?T('Kiểm định mô hình','Model validation'):T('Dự đoán cường độ chịu nén','Compressive strength prediction');
  for(const id of ['a','b']){
   const sel=$(id);
@@ -122,7 +123,11 @@ function render(){
 }
 $('lab').onclick=()=>{audit=false;render()};
 $('audit').onclick=()=>{audit=true;render()};
-$('lang').onclick=()=>{en=!en;render()};
+$('lang').onclick=()=>{en=!en;
+ const url=new URL(location.href);
+ if(en) url.searchParams.set("lang","en"); else url.searchParams.delete("lang");
+ if(location.protocol.startsWith("http")) history.replaceState(history.state,"",url);
+ render()};
 $('reset').onclick=()=>{x=mix.x.slice();age=28;controls()};
 $('a').onchange=e=>{mix=mixes.find(m=>m.id===+e.target.value);x=mix.x.slice();controls()};
 $('b').onchange=e=>{other=mixes.find(m=>m.id===+e.target.value);update()};
